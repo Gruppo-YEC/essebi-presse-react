@@ -10,6 +10,8 @@
  * - Foto: trascina i file dal computer per caricarli, trascina le miniature per ordinarle;
  *   la prima è la copertina.
  * Un solo salvataggio scrive articolo, dati tecnici e foto (campi deep del gestionale).
+ * La condizione non si sceglie più (27/11/2026): i nuovi articoli sono usato, quelli esistenti
+ * tengono la loro (il catalogo del sito mostra solo l'usato).
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -35,7 +37,6 @@ import {
 } from '../../catalog/forms';
 import './style.css';
 
-const CONDITIONS = [{ value: 'usato', label: 'Usato' }, { value: 'nuovo', label: 'Nuovo' }];
 const MARKED = [{ value: 'forSell', label: 'In vendita' }, { value: 'sold', label: 'Venduto' }];
 const STATUS = [{ value: 'draft', label: 'Bozza' }, { value: 'publish', label: 'Pubblicato' }];
 const YES_NO = [{ value: '1', label: 'Sì' }, { value: '0', label: 'No' }];
@@ -387,7 +388,8 @@ export default function CatalogoArticolo() {
         const data = {
             sku: form.sku.trim(), slug: form.slug.trim(), code: form.code.trim(), description: form.description, notes: form.notes,
             idBrand: ref(form.idBrand), year: form.year === '' ? null : Number(form.year),
-            itemCondition: opt(form.itemCondition), marked: opt(form.marked), publishStatus: opt(form.publishStatus), isFeatured: form.isFeatured ? 1 : 0, readyToShip: form.readyToShip ? 1 : 0,
+            // itemCondition non si manda: non è più modificabile, il database mette usato ai nuovi
+            marked: opt(form.marked), publishStatus: opt(form.publishStatus), isFeatured: form.isFeatured ? 1 : 0, readyToShip: form.readyToShip ? 1 : 0,
             idGoodsCategory: ref(form.idGoodsCategory), idTechnicalCategory: ref(form.idTechnicalCategory), idTechnicalType: ref(form.idTechnicalType),
             attributes,
             photos: photos.map((p, i) => ({ ...(p.id ? { id: p.id } : {}), photo: fileRef(p.photo), title: p.title || '', sortOrder: (i + 1) * 10 })),
@@ -509,10 +511,6 @@ export default function CatalogoArticolo() {
                                 <Label>Slug *</Label>
                                 <Input className='font-mono text-xs' value={form.slug} onChange={(e) => { setSlugTouched(true); set('slug', e.target.value); }} />
                                 <p className='mb-0 text-xs text-muted-foreground'>Indirizzo della scheda sul sito: /prodotti/{form.slug || '…'}</p>
-                            </div>
-                            <div className='flex flex-col gap-2 sm:col-span-2'>
-                                <Label>Condizione</Label>
-                                <div><Segmented options={CONDITIONS} value={form.itemCondition} onChange={(v) => set('itemCondition', v)} /></div>
                             </div>
                             <div className='flex flex-col gap-2 sm:col-span-2 2xl:col-span-4'>
                                 <Label>Descrizione</Label>

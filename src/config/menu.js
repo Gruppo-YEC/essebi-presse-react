@@ -149,13 +149,14 @@ export const menu = [
         "entity": 'posts',
         "label": 'News ed eventi'
     },
-    // Cataloghi per gamma (tabella catalog): testo, loghi e PDF scaricabili. Un record per
-    // gamma: il nome è univoco (uniqueFields.js) (27/11/2026)
+    // Cataloghi scaricabili della pagina Vendita (tabella catalog_file), ognuno con la sua gamma
+    // (campo idCatalog). Dal 01/12/2026: tolte le tabelle catalog (gamme) e catalog_logo (loghi),
+    // prima la voce apriva le gamme
     {
         "type": 'item',
-        "href": '/entity/catalog',
+        "href": '/entity/catalog_file',
         "icon": 'book-open',
-        "entity": 'catalog',
+        "entity": 'catalog_file',
         "label": 'Cataloghi'
     },
 
