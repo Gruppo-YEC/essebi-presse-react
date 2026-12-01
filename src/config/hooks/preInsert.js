@@ -4,6 +4,7 @@ import { settings } from '../../config/settings';
 import { LanguageProvider } from '../../core/language-provider';
 import { toast } from '../../components/ui/toast';
 import { checkUniqueFields, trimUniqueFields } from './uniqueFields';
+import { leadConsentsOnInsert } from './leadConsents';
 
 
 
@@ -17,6 +18,11 @@ export async function preInsert(entity, data) {
         // Le pagine add/edit mostrano solo "salvataggio non riuscito": il motivo lo diciamo qui
         toast.error(unique.message)
         return { success: 0, data: d, message: unique.message }
+    }
+
+    // Lead: date di accettazione di privacy e newsletter (leadConsents.js)
+    if(entity === 'leads') {
+        d = leadConsentsOnInsert(d)
     }
 
     if(entity === 'sample') {
